@@ -1,0 +1,14 @@
+[package]
+name = "qg-quark-keygen"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Random 256-bit key generation via OS CSPRNG for qg-quark"
+repository = "https://github.com/QuarkGuard/QG-Quark"
+
+[dependencies]
+rand = "0.8"
+zeroize = "1.7"
+
+[lints.rust]
+unsafe_code = "forbid"
