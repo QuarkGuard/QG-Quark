@@ -1,0 +1,28 @@
+name: Pull request size
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  size:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            const changed = pr.additions + pr.deletions;
+            const label = changed < 50 ? 'size/XS' : changed < 200 ? 'size/S' : changed < 500 ? 'size/M' : changed < 1000 ? 'size/L' : 'size/XL';
+            const labels = ['size/XS', 'size/S', 'size/M', 'size/L', 'size/XL'];
+            const current = pr.labels.map(item => item.name);
+            const remove = labels.filter(item => current.includes(item));
+            await Promise.all(remove.map(name => github.rest.issues.removeLabel({ ...context.repo, issue_number: pr.number, name }).catch(() => {})));
+            await github.rest.issues.createLabel({ ...context.repo, name: label, color: 'ededed' }).catch(error => {
+              if (error.status !== 422) throw error;
+            });
+            await github.rest.issues.addLabels({ ...context.repo, issue_number: pr.number, labels: [label] });
