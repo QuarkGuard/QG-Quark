@@ -1,0 +1,21 @@
+core:
+  - changed-files:
+      - any-glob-to-any-file: 'quark-core/**'
+aead:
+  - changed-files:
+      - any-glob-to-any-file: 'quark-aead/**'
+kdf:
+  - changed-files:
+      - any-glob-to-any-file: 'quark-kdf/**'
+cli:
+  - changed-files:
+      - any-glob-to-any-file: 'quark-file/**'
+analysis:
+  - changed-files:
+      - any-glob-to-any-file: 'analysis/**'
+documentation:
+  - changed-files:
+      - any-glob-to-any-file: ['*.md', 'docs/**']
+ci:
+  - changed-files:
+      - any-glob-to-any-file: '.github/**'
