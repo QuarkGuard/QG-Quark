@@ -1,0 +1,11 @@
+[package]
+name = "qg-quark-integration-tests"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dev-dependencies]
+qg-quark-core = { path = "../quark-core" }
+qg-quark-aead = { path = "../quark-aead" }
+qg-quark-kdf = { path = "../quark-kdf" }
+qg-quark-keygen = { path = "../quark-keygen" }
